@@ -1,0 +1,155 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace LibraryManagementSystem
+{
+    // Book class with Title and IsCheckedOut flag
+    class Book
+    {
+        public string Title { get; set; }
+        public bool IsCheckedOut { get; set; }
+
+        public Book(string title)
+        {
+            Title = title;
+            IsCheckedOut = false;
+        }
+    }
+
+    class Program
+    {
+        // Borrowing limit constant
+        private const int BorrowingLimit = 3;
+        private static List<Book> collection = new List<Book>
+        {
+            new Book("The Great Gatsby"),
+            new Book("To Kill a Mockingbird"),
+            new Book("1984"),
+            new Book("Moby Dick"),
+            new Book("Pride and Prejudice")
+        };
+
+        // Track borrowed books count
+        private static int BooksBorrowedCount => collection.Count(b => b.IsCheckedOut);
+
+        static void Main(string[] args)
+        {
+            bool exit = false;
+            while (!exit)
+            {
+                Console.WriteLine("\n--- Library Management System ---");
+                Console.WriteLine("1. Search for a Book");
+                Console.WriteLine("2. Borrow a Book");
+                Console.WriteLine("3. Return a Book");
+                Console.WriteLine("4. View Library Collection");
+                Console.WriteLine("5. Exit");
+                Console.Write("Enter your choice: ");
+
+                string input = Console.ReadLine();
+                Console.WriteLine();
+
+                switch (input)
+                {
+                    case "1":
+                        SearchBook();
+                        break;
+                    case "2":
+                        BorrowBook();
+                        break;
+                    case "3":
+                        ReturnBook();
+                        break;
+                    case "4":
+                        ShowCollection();
+                        break;
+                    case "5":
+                        exit = true;
+                        break;
+                    default:
+                        Console.WriteLine("Invalid choice. Please try again.");
+                        break;
+                }
+            }
+            Console.WriteLine("Goodbye!");
+        }
+
+        static void SearchBook()
+        {
+            Console.Write("Enter the title to search: ");
+            string title = Console.ReadLine().Trim();
+
+            var book = collection.FirstOrDefault(b => string.Equals(b.Title, title, StringComparison.OrdinalIgnoreCase));
+            if (book != null)
+            {
+                if (!book.IsCheckedOut)
+                    Console.WriteLine($"'{book.Title}' is available.");
+                else
+                    Console.WriteLine($"'{book.Title}' is currently checked out.");
+            }
+            else
+            {
+                Console.WriteLine("Book not found in the collection.");
+            }
+        }
+
+        static void BorrowBook()
+        {
+            if (BooksBorrowedCount >= BorrowingLimit)
+            {
+                Console.WriteLine($"Borrowing limit reached ({BorrowingLimit} books). Please return a book before borrowing another.");
+                return;
+            }
+
+            Console.Write("Enter the title to borrow: ");
+            string title = Console.ReadLine().Trim();
+
+            var book = collection.FirstOrDefault(b => string.Equals(b.Title, title, StringComparison.OrdinalIgnoreCase));
+            if (book == null)
+            {
+                Console.WriteLine("Book not found in the collection.");
+            }
+            else if (book.IsCheckedOut)
+            {
+                Console.WriteLine($"'{book.Title}' is already checked out.");
+            }
+            else
+            {
+                book.IsCheckedOut = true;
+                Console.WriteLine($"You have successfully borrowed '{book.Title}'.");
+            }
+        }
+
+        static void ReturnBook()
+        {
+            Console.Write("Enter the title to return: ");
+            string title = Console.ReadLine().Trim();
+
+            var book = collection.FirstOrDefault(b => string.Equals(b.Title, title, StringComparison.OrdinalIgnoreCase));
+            if (book == null)
+            {
+                Console.WriteLine("Book not found in the collection.");
+            }
+            else if (!book.IsCheckedOut)
+            {
+                Console.WriteLine($"'{book.Title}' is not checked out.");
+            }
+            else
+            {
+                book.IsCheckedOut = false;
+                Console.WriteLine($"You have successfully returned '{book.Title}'.");
+            }
+        }
+
+        static void ShowCollection()
+        {
+            Console.WriteLine("Library Book Collection:");
+            foreach (var book in collection)
+            {
+                string status = book.IsCheckedOut ? "Checked Out" : "Available";
+                Console.WriteLine($"- {book.Title} [{status}]");
+            }
+            Console.WriteLine($"Total books checked out: {BooksBorrowedCount}/{BorrowingLimit}");
+        }
+    }
+}

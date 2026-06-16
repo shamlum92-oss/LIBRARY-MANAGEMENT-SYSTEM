@@ -1,0 +1,24 @@
+using System;
+					
+public class Program
+{
+	// Define the method that returns a boolean
+	public static bool IsPositive(int num) {
+		if (num > 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	// Call the method inside Main and use if-else
+	static void Main(string[] args) {
+		int number = 5;
+		bool result = IsPositive(number);
+		if (result) {
+			Console.WriteLine("The number is positive.");
+		} else {
+			Console.WriteLine("The number is not positive.");
+		}
+	}
+}

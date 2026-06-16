@@ -1,0 +1,2 @@
+=Price*1-Discount %
+=SUM(A2:A10)

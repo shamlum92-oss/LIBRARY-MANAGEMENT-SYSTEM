@@ -1,0 +1,27 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task ReadFileAsync(string path)
+    {
+        using (StreamReader reader = new StreamReader(path))
+        {
+            string contents = await reader.ReadToEndAsync();
+            Console.WriteLine(contents);
+        }
+    }
+
+    static async Task Main()
+    {
+        Console.WriteLine("Start");
+
+        string filePath = "sample.txt";
+        File.WriteAllText(filePath, "File data loaded");
+
+        await ReadFileAsync(filePath);
+
+        Console.WriteLine("Done");
+    }
+}

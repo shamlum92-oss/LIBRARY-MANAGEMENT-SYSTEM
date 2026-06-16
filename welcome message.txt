@@ -1,0 +1,15 @@
+using System;
+					
+public class Program
+{
+	    // Define the method
+	public static void DisplayWelcomeMessage() {
+		Console.WriteLine("Welcome to the Program!");
+	}
+
+	// Call the method inside Main
+	static void Main(string[] args) {
+		DisplayWelcomeMessage();
+	}
+
+}

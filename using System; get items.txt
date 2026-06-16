@@ -1,0 +1,27 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task<List<string>> GetItemsAsync()
+    {
+        await Task.Delay(1000);
+        return new List<string> { "Bamboo Toothbrush", "Glass Bottle", "Cloth Napkin" };
+    }
+
+    static async Task ShowItemsAsync()
+    {
+        List<string> items = await GetItemsAsync();
+        foreach (string item in items)
+        {
+            Console.WriteLine(item);
+        }
+    }
+
+    static void Main()
+    {
+        Task task = ShowItemsAsync();
+        task.Wait();
+    }
+}

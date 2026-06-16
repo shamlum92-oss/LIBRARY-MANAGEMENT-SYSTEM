@@ -1,0 +1,23 @@
+using System;
+
+public class Program
+
+{
+    public static void Main()
+    {
+        Console.WriteLine("Enter the length of the rectangle:");
+        int length = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("Enter the width of the rectangle:");
+        int width = int.Parse(Console.ReadLine());
+
+        int perimeter = CalculatePerimeter(length, width);
+
+        Console.WriteLine("The perimeter of the rectangle is: " + perimeter);
+    }
+
+    public static int CalculatePerimeter(int length, int width)
+    {
+        return 2 * (length + width);
+    }
+}

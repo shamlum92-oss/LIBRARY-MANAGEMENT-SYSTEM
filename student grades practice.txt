@@ -1,0 +1,217 @@
+class student
+   {
+     public string Name {get; set;}
+      public List <int> {get; set} = new List<int>();
+     
+      public double calculateAverage()
+     {
+       if (Grades.Count==0) return 0;
+            int sum = 0;
+              
+             for each (int grade in Grades)
+  
+               {
+                 sum + = grade;
+    }
+    return (double) sum/ Grades.Count;
+  }
+ }
+    class program
+    {
+           static void main (string[] args)
+     {
+        bool running = true;
+        while(running)
+        {
+           Console.WriteLine ("\n... student Grade management..")
+           Console.WriteLine ("1. Add student");
+           Console.WriteLine ("2. Add Grade");
+           Console.WriteLine ("3. calculateAverage");
+           Console.WriteLine ("4. Display Records");
+           Console.WriteLine ("5. Exit");
+           Console.WriteLine ("choose an option:");
+
+                    string choice = console.ReadLine();
+                    switch (choice)
+        {
+          case "1"
+                Addstudent();
+                break;
+          case "2"
+                AddGrade();
+                break;
+          case "3"
+                CalculateAverage();
+                break;
+          case "4"
+                DisplayStudents();
+                break;
+          case "5"
+                running = false;
+                break;
+                default:
+       Console.WriteLine ("invalod choice.Try again");
+                break
+             }
+            }
+           }
+             static void Addstudent()
+          {
+            Console.WriteLine("Enter student name");
+            String name = Console.ReadLine());
+         
+             Student.Add(new student {Name = name, ID = id});
+}
+       static void AddGrade()
+}
+       Console.Write ("Enter student ID:");
+       int id = int.parse(console.ReadLine());
+      
+           student student = students.Find(s=>s.ID==id);
+             if (student!=null)
+         {
+          Console.Write ("Enter Grade");
+             int grade = int.parse (console.ReadLine());
+             student.Grades.Add (grade);
+         Console.WriteLine ("Grade added successfully!");
+     }
+      else
+     {
+     
+       Console.WriteLine("student not found");
+      }
+    }
+      
+   }
+          static void calculate Average()
+        {
+         console.Write("Enter student ID");
+         int id = int.parse (Console.ReadLine());
+         student student = students.Find (s=>s.ID==id);
+               if (student!=null)
+  {
+   Console.WriteLine ($Average grade for )
+   {student.Name}:
+   {student. calculate Average():F2};
+  }
+   else
+  {
+  }
+   static void Display student()
+  {
+    Console.WriteLine("student not found");
+  }
+
+  {
+   for each (student s in students)
+  }
+    {
+      Console.WriteLine($ "ID:{s.ID}"),Name:
+     {s.Name}, Average::{s.calculate Average():F2};
+        }
+       }
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
